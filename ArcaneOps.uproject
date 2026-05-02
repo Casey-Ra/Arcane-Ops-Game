@@ -1,12 +1,17 @@
 {
-	"FileVersion": 3,
-	"Category": "Games",
-	"Description": "Third-person modern shooter prototype with defensive/support magic and deterministic gunplay.",
-	"Modules": [
-		{
-			"Name": "ArcaneOps",
-			"Type": "Runtime",
-			"LoadingPhase": "Default"
-		}
-	]
+  "FileVersion": 3,
+  "EngineAssociation": "5.6",
+  "Category": "Games",
+  "Description": "Third-person modern shooter prototype with defensive/support magic and deterministic gunplay.",
+  "Modules": [
+    {
+      "Name": "ArcaneOps",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "TargetPlatforms": [],
+  "AdditionalRootDirectories": [],
+  "AdditionalPluginDirectories": [],
+  "EpicSampleNameHash": ""
 }

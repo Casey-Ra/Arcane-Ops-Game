@@ -4,6 +4,9 @@
 #include "GameFramework/Character.h"
 #include "AOEnemyShooter.generated.h"
 
+class UStaticMeshComponent;
+class UTextRenderComponent;
+
 UCLASS()
 class ARCANEOPS_API AAOEnemyShooter : public ACharacter
 {
@@ -13,9 +16,16 @@ public:
 	AAOEnemyShooter();
 
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 	virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 
 private:
+	UPROPERTY(VisibleAnywhere, Category = "Prototype Visuals")
+	UStaticMeshComponent* PrototypeBody;
+
+	UPROPERTY(VisibleAnywhere, Category = "Prototype Visuals")
+	UTextRenderComponent* PrototypeLabel;
+
 	UPROPERTY(EditDefaultsOnly, Category = "Stats")
 	float MaxHealth = 75.0f;
 
@@ -36,6 +46,7 @@ private:
 
 	FTimerHandle CombatTimerHandle;
 
+	void UpdateMovement();
 	void CombatTick();
 	void FireAtPlayer(APawn* PlayerPawn);
 };

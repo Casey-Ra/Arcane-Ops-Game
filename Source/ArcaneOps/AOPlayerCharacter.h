@@ -6,6 +6,7 @@
 
 class UCameraComponent;
 class USpringArmComponent;
+class UStaticMeshComponent;
 
 UCLASS()
 class ARCANEOPS_API AAOPlayerCharacter : public ACharacter
@@ -28,6 +29,12 @@ private:
 
 	UPROPERTY(VisibleAnywhere, Category = "Camera")
 	UCameraComponent* FollowCamera;
+
+	UPROPERTY(VisibleAnywhere, Category = "Prototype Visuals")
+	UStaticMeshComponent* PrototypeBody;
+
+	UPROPERTY(VisibleAnywhere, Category = "Prototype Visuals")
+	UStaticMeshComponent* PrototypeRifle;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Stats")
 	float MaxHealth = 100.0f;

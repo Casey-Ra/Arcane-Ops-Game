@@ -2,12 +2,14 @@
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "DrawDebugHelpers.h"
 #include "Engine/Engine.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "UObject/ConstructorHelpers.h"
 
 AAOPlayerCharacter::AAOPlayerCharacter()
 {
@@ -32,6 +34,26 @@ AAOPlayerCharacter::AAOPlayerCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
+
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
+
+	PrototypeBody = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PrototypeBody"));
+	PrototypeBody->SetupAttachment(RootComponent);
+	PrototypeBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	PrototypeBody->SetRelativeLocation(FVector(0.0f, 0.0f, 5.0f));
+	PrototypeBody->SetRelativeScale3D(FVector(0.55f, 0.35f, 1.55f));
+
+	PrototypeRifle = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PrototypeRifle"));
+	PrototypeRifle->SetupAttachment(RootComponent);
+	PrototypeRifle->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	PrototypeRifle->SetRelativeLocation(FVector(45.0f, 32.0f, 35.0f));
+	PrototypeRifle->SetRelativeScale3D(FVector(0.8f, 0.08f, 0.08f));
+
+	if (CubeMesh.Succeeded())
+	{
+		PrototypeBody->SetStaticMesh(CubeMesh.Object);
+		PrototypeRifle->SetStaticMesh(CubeMesh.Object);
+	}
 
 	HorizontalRecoilPattern = {0.0f, 0.08f, -0.06f, 0.1f, -0.11f, 0.06f, -0.04f};
 }
@@ -187,6 +209,8 @@ void AAOPlayerCharacter::FireShot()
 			AddUltimateCharge(RifleDamage * 0.18f);
 		}
 	}
+
+	DrawDebugLine(GetWorld(), Start, Hit.bBlockingHit ? Hit.ImpactPoint : End, FColor::Yellow, false, 0.08f, 0, 2.0f);
 
 	const float RecoilMultiplier = bIsAiming ? 1.0f : HipRecoilMultiplier;
 	const float HorizontalRecoil = HorizontalRecoilPattern.Num() == 0
